@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Productoin Variance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e5566841-813d-4501-9121-9d76b0d030fb"
+  }
+}

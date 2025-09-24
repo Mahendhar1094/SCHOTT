@@ -1,0 +1,171 @@
+table 'Production Variance'
+	lineageTag: 09dc2994-c6c2-4fa8-97c8-89d539a250a2
+
+	column Cost_element
+		dataType: string
+		lineageTag: 89f5ba43-60da-4141-a6c9-892109d9c43c
+		summarizeBy: none
+		sourceColumn: Cost_element
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscyearper
+		dataType: string
+		lineageTag: 2986632e-2393-40a7-8f92-56a9c132518d
+		summarizeBy: none
+		sourceColumn: fiscyearper
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit_Center
+		dataType: string
+		lineageTag: f89b91de-68f1-474b-9f3f-a439d2116807
+		summarizeBy: none
+		sourceColumn: Profit_Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material_Group
+		dataType: string
+		lineageTag: 3c33c354-2cc2-4b94-ab06-f964ad4d5a37
+		summarizeBy: none
+		sourceColumn: Material_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Number
+		dataType: string
+		lineageTag: 4ed23667-c33e-438d-9e2f-571fe05c7fb8
+		summarizeBy: none
+		sourceColumn: Order_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fiscal_Year
+		dataType: string
+		lineageTag: 8894d1d6-02fe-44e5-9e98-fa413ee9e4e9
+		summarizeBy: none
+		sourceColumn: Fiscal_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company_Code
+		dataType: string
+		lineageTag: 1e25e5b7-a962-4f27-939e-dcb29c047e2e
+		summarizeBy: none
+		sourceColumn: Company_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Plant
+		dataType: string
+		lineageTag: 0a1a9f5c-1fbd-409e-b38b-34d973efe7ff
+		summarizeBy: none
+		sourceColumn: Plant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posting_Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50247fff-74b1-43aa-9d4a-a8b70dd206d6
+		summarizeBy: none
+		sourceColumn: Posting_Date
+
+		variation Variation
+			isDefault
+			relationship: 5d95c22e-68bb-4a6a-8c6f-3689404eac9e
+			defaultHierarchy: LocalDateTable_8a861798-657f-44ec-a7f9-fc1258f4f544.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost_Elemet_Description
+		dataType: string
+		lineageTag: 47eaf3c6-5074-42dd-b054-5addaf23e369
+		summarizeBy: none
+		sourceColumn: Cost_Elemet_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 4fe1faef-88a1-48a8-bf02-64b429a49698
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Material_Number
+		dataType: string
+		lineageTag: 6c563c8f-6a31-4960-9ad0-52477e4ec77e
+		summarizeBy: none
+		sourceColumn: Material_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: 2fa2e43e-99f4-4beb-979f-2c7acf886458
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit_Center_Description
+		dataType: string
+		lineageTag: 4389d450-8e31-42db-8795-dab61795e514
+		summarizeBy: none
+		sourceColumn: Profit_Center_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material_Type
+		dataType: string
+		lineageTag: 04759531-11ab-4418-a066-4c00c1810d9e
+		summarizeBy: none
+		sourceColumn: Material_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material_Type_Description
+		dataType: string
+		lineageTag: d28407ce-fa1e-48a4-afde-5f221d0dc26d
+		summarizeBy: none
+		sourceColumn: Material_Type_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standard_Price
+		dataType: double
+		lineageTag: a539d987-8f5b-4388-aba8-60ca762173f7
+		summarizeBy: sum
+		sourceColumn: Standard_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Deliverd_Quantity
+		dataType: double
+		lineageTag: bfe95f3d-2bc8-4e4d-8c51-7b9d4d8c05b4
+		summarizeBy: sum
+		sourceColumn: Deliverd_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Production Variance' = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("http://192.168.50.38:8000/sap/opu/odata/sap/ZCOST_PP_CDS/ZCOST_PP", null, [Implementation="2.0"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

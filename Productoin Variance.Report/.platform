@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Productoin Variance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "410de1e7-8118-42b2-849c-67b971708096"
+  }
+}

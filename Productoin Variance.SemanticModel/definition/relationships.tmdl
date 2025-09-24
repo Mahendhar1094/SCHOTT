@@ -1,0 +1,5 @@
+relationship 5d95c22e-68bb-4a6a-8c6f-3689404eac9e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production Variance'.Posting_Date
+	toColumn: LocalDateTable_8a861798-657f-44ec-a7f9-fc1258f4f544.Date
+
